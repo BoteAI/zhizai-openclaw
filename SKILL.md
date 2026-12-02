@@ -171,6 +171,13 @@ metadata:
 - **模版成文**：按最终模版填真实笔记；缺失标「未提及」。
 - **进度**：只报告系统阶段。
 - **失败**：短句 + 下一步；禁止展示完整 Key、`stack`、未脱敏 `errorInfos`。
+- **笔记集展示映射（全文纯中文铁律，严禁中英混杂）**：
+  - 全文（含表格与表格前后的所有说明文字）**一律只输出纯中文自然语言**；除非用户明确要求看原始字段，否则**严禁**输出任何 JSON 字段名、分页参数或内部码值（如严禁出现 `status`、`00A`、`total`、`pages`、`pageNum`、`restricted`、`MEMBER`、`ADMIN`、`T`、`F`、`contentTotal`、`noteTotal`），也**严禁**用括号附带原值（如禁写 `受限 (restricted)`、`正常（00A）`、`MEMBER（成员）`、`total=4`、`pages=1`）。
+  - **只答所问，禁止画蛇添足**：输出表格后不要额外添加「补充说明」去罗列用户未询问的内部状态码、可见属性或分页字段。
+  - 角色 `knowledgeEmpowerRole` / `role`：`ADMIN` → `管理员`；`MEMBER`（或空值）→ `成员`。
+  - 可编辑权限 `knowledgeEmpowerEditable` / `editable`：`T` / `true` → `可编辑`（或 `是`）；`F` / `false` → `不可编辑`（或 `否`）。
+  - 笔记集属性 `knowledgeAttribute`（仅用户问及时展示）：`private` → `私密`；`public` → `公开`；`restricted` → `部分可见`。
+  - 常用字段对应：笔记集名称 `knowledgeName`、分享人 `userName`、笔记数 `contentTotal`、创建时间 `createTime`；用户点名要求展示的列须完整返回，不得遗漏。
 
 `note_type`：`text` 文本 / `voice` 录音 / `document` 文档 / `link` 链接 / `image` 图片 / `video` 视频 / `knowCard` 知识卡片。
 
