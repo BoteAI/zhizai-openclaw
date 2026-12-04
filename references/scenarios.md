@@ -33,7 +33,8 @@
 | 用户说法 | 字段 |
 |---|---|
 | 录制起止与时长 | `voiceContent.recStartTime` / `recEndTime` / `duration`（录制时间，不是会议排期；时长单位秒） |
-| 录音途径 | `voiceContent.recordingSource`：`realtime` / `phoneInternal` / `offlineImport`。未指定默认 `offlineImport` |
+| 录音途径 | `voiceContent.recordingSource`：`realtime` / `phoneInternal` / `offlineImport` / `recordingCard`。未指定默认 `offlineImport`；说明是录音卡或给了 SN 码时传 `recordingCard` |
+| 录音卡 SN 码 | `voiceContent.deviceSn`（用户提供了 SN 码时原样按字符串写入同一次 `createNote`） |
 | 定位 | `latitude` / `longitude` |
 | 随手备注 | `voiceContent.text`（≠ AI 总结） |
 | 追加到已有会 | `voiceContent.appendNoteId`（必须是真实 `noteId`） |
