@@ -73,7 +73,7 @@ metadata:
 
 | 用户给了什么 | 判定 | 内部 |
 |---|---|---|
-| 本地音频 `mp3/wav/m4a/aac/ogg/flac/amr/opus` | 录音 | 上传 → `createNote` `noteType=voice`（途径默认 `offlineImport`，不要追问） |
+| 本地音频 `mp3/wav/m4a/aac/ogg/flac/amr/opus` | 录音 | 上传 → `createNote` `noteType=voice`（途径默认 `offlineImport`，不要追问；说明是录音卡或给了 SN 码时传 `recordingSource="recordingCard"` 并写入 `voiceContent.deviceSn`） |
 | 本地图片 `jpg/jpeg/png/gif/webp/bmp/heic` | 图片 | 上传 → `createNote` `noteType=image`；多张合成一条 |
 | 本地视频 `mp4/mov/avi/mkv/webm/m4v` | 不能做成笔记 | 停并说明。用户只要「上传」则只 `uploadSingleFile`。禁止当成录音 |
 | 本地文档 `pdf/doc/docx/ppt/pptx/xls/xlsx/txt/md` | 文档 | 上传 → `createNote` `noteType=document`；`title` 优先于文件名 |
@@ -163,7 +163,7 @@ metadata:
 
 ## 结果呈现标准
 
-- **做成笔记**：真实 `noteId`、标题、类型、`note_state`。处理中不要伪造成文完成。
+- **做成笔记**：真实 `noteId`、标题、类型、`note_state`（录音卡笔记有 `device_sn` 时一并返回）。处理中不要伪造成文完成。
 - **列表**：`id`、`title`、中文类型、`note_state`、`create_time`；有 `summary` 用总结否则 `abstract`。空列表是成功。
 - **详情**：只要原文用 `content`，只要纪要用 `summary`。用户没要分享时不要主动短链（需要时才传 `withShortUrl=true`）。
 - **按条件查单条详情**：走 `querySingleNoteDetailByCondition`。该接口的 `summary` 与 `content` 都是 Markdown；`abstract` 是内容摘要。不要和开放 API 详情的纪要字段混用。
